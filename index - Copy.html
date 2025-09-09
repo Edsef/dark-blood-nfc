@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+  <meta charset="UTF-8">
+  <title>Codex Media</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("https://i.pinimg.com/1200x/50/e1/a7/50e1a7a434b25ba6c5df356b781e7e35.jpg")
+                  no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .frame {
+      border: 2px solid rgba(180,0,0,0.8);
+      padding: 25px;
+      background: rgba(0,0,0,0.75);
+      box-shadow: 0 0 25px rgba(255,0,0,0.6);
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #b00000;
+      text-shadow: 0 0 15px #000, 0 0 25px #300;
+    }
+
+    a {
+      display: block;
+      margin: 10px 0;
+      font-size: 18px;
+      color: #fdd;
+      text-decoration: none;
+      padding: 12px;
+      border: 1px solid rgba(0,0,0,0.6);
+      border-radius: 8px;
+      background: rgba(40,0,0,0.7);
+      transition: all 0.2s ease;
+      backdrop-filter: blur(3px);
+    }
+    a:active {
+      color: #fff;
+      background: rgba(180,0,0,0.9);
+      text-shadow: 0 0 12px #f00;
+      transform: scale(0.95);
+    }
+
+    .slogan {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 15px;
+      color: #faa;
+      text-shadow: 0 0 10px #400, 0 0 20px #600;
+      min-height: 50px;
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      font-size: 12px;
+      font-style: italic;
+      color: #bbb;
+      text-shadow: 0 0 6px #222;
+    }
+
+    .footer-note a {
+      color: #ccc;
+      text-decoration: none;
+      border-bottom: 1px dotted #555;
+    }
+    .footer-note a:hover {
+      color: #fff;
+      text-shadow: 0 0 6px #a00;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>☨ Codex Media ☨</h1>
+    <a href="https://t.me/Edse_f" target="_blank">Telegram 💀</a>
+    <a href="https://t.me/edsefchik" target="_blank">Telegram II 🖤</a>
+    <a href="https://www.instagram.com/zxc_x_tilt" target="_blank">Instagram 🦇</a>
+    <a href="https://www.snapchat.com/add/edmagaz" target="_blank">Snapchat ⚔️</a>
+    <a href="https://www.facebook.com/share/16NYSphhbX" target="_blank">Facebook 🕯️</a>
+    <a href="https://vsco.co/edsefchik" target="_blank">BSQ 🪓</a>
+    <p class="slogan" id="quote"></p>
+    <p class="footer-note">For purchases, contact us <a href="https://t.me/Filworking" target="_blank">via Telegram</a></p>
+  </div>
+
+  <audio id="bgm" autoplay loop>
+    <source src="https://files.catbox.moe/1v9p1y.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const quotes = [
+      "Fear the Old Blood.",
+      "Tonight, Gehrman joins the hunt…",
+      "What is a man? A miserable little pile of secrets.",
+      "The blood of the damned will flow.",
+      "Every hunter must hunt.",
+      "All is blood, blood is all.",
+      "The night belongs to us.",
+      "In the shadows, we are free.",
+      "Sanguis est vita.",
+      "Mortui vivos docent.",
+      "In nocte veritas."
+    ];
+
+    let i = 0;
+    const quoteEl = document.getElementById("quote");
+
+    function changeQuote() {
+      quoteEl.textContent = quotes[i];
+      i = (i + 1) % quotes.length;
+    }
+
+    changeQuote();
+    setInterval(changeQuote, 5000);
+
+    // Универсальная функция скримера
+    function triggerScreamer(message, soundUrl) {
+      let overlay = document.createElement("div");
+      overlay.style.position = "fixed";
+      overlay.style.top = "0";
+      overlay.style.left = "0";
+      overlay.style.width = "100%";
+      overlay.style.height = "100%";
+      overlay.style.background = "black";
+      overlay.style.color = "red";
+      overlay.style.fontSize = "48px";
+      overlay.style.fontFamily = "sans-serif";
+      overlay.style.display = "flex";
+      overlay.style.justifyContent = "center";
+      overlay.style.alignItems = "center";
+      overlay.style.zIndex = "9999";
+      overlay.textContent = message;
+      document.body.innerHTML = "";
+      document.body.appendChild(overlay);
+
+      let scream = new Audio(soundUrl);
+      scream.play();
+    }
+
+    // Блокировки
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "F12") {
+        e.preventDefault();
+        triggerScreamer("💀 НИХУЯ ТЕБЕ ВЪЕБАЛА! 💀", "https://www.myinstants.com/media/sounds/scream.mp3");
+      }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "i") {
+        e.preventDefault();
+        triggerScreamer("👁️ ТЕБЯ ВИДЯТ 👁️", "https://www.myinstants.com/media/sounds/wilhelm-scream.mp3");
+      }
+      if (e.ctrlKey && e.shiftKey && e.altKey) {
+        e.preventDefault();
+        triggerScreamer("💢 СЮДА ЛЕЗТЬ ЗАПРЕЩЕНО 💢", "https://www.myinstants.com/media/sounds/evil-laugh-2.mp3");
+      }
+    });
+
+    // ПКМ (правая кнопка)
+    document.addEventListener("contextmenu", function(e) {
+      e.preventDefault();
+      triggerScreamer("💀 НИХУЯ ТЕБЕ ВЪЕБАЛА! 💀", "https://www.myinstants.com/media/sounds/zombie-scream.mp3");
+    });
+  </script>
+</body>
+</html>
